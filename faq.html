@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Questions fréquentes — Coach KONE Bruxelles</title>
+<meta name="description" content="Réponses à toutes vos questions sur les programmes de coaching nutrition et fitness Coach KONE pour les femmes de 40 ans et plus à Bruxelles.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://coachkone.com/faq.html">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* ===== HERO ===== */
+  .faq-hero {
+    padding: 9rem 5% 5rem;
+    background: linear-gradient(135deg, #1A1A2E 0%, #2D6A4F 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .faq-hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(82,183,136,0.1) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+  .faq-hero-badge {
+    display: inline-block;
+    background: rgba(82,183,136,0.2);
+    border: 1px solid rgba(82,183,136,0.4);
+    color: #52B788;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .faq-hero h1 {
+    font-family: var(--font-titre);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #fff;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  .faq-hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== CATEGORIES ===== */
+  .faq-section {
+    padding: 5rem 5% 2rem;
+    background: var(--creme);
+  }
+  .faq-section:last-of-type { padding-bottom: 6rem; }
+
+  .faq-container { max-width: 860px; margin: 0 auto; }
+
+  .faq-category-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font-titre);
+    font-size: 1.5rem;
+    color: var(--dark);
+    margin-bottom: 1.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--vert-pale);
+  }
+  .faq-category-title .cat-icon {
+    font-size: 1.6rem;
+  }
+
+  /* ===== ACCORDÉON ===== */
+  .faq-item {
+    background: var(--blanc);
+    border-radius: 16px;
+    margin-bottom: 0.9rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .faq-item:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.3rem 1.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-corps);
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.45;
+    transition: color 0.2s;
+  }
+  .faq-question:hover { color: var(--vert); }
+  .faq-question.open { color: var(--vert); }
+
+  .faq-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--vert-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: transform 0.3s, background 0.2s;
+    color: var(--vert);
+  }
+  .faq-question.open .faq-icon {
+    transform: rotate(45deg);
+    background: var(--vert);
+    color: var(--blanc);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.2s;
+  }
+  .faq-answer.open {
+    max-height: 600px;
+  }
+  .faq-answer-inner {
+    padding: 0 1.6rem 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #374151;
+    border-top: 1px solid rgba(45,106,79,0.08);
+    padding-top: 1rem;
+  }
+  .faq-answer-inner a { color: var(--vert); text-decoration: underline; }
+  .faq-answer-inner ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0;
+  }
+  .faq-answer-inner ul li::before {
+    content: '✓ ';
+    color: var(--vert);
+    font-weight: 700;
+  }
+  .faq-answer-inner strong { color: var(--dark); }
+
+  /* ===== CTA SECTION ===== */
+  .faq-cta {
+    padding: 5rem 5%;
+    background: var(--vert);
+    text-align: center;
+  }
+  .faq-cta h2 {
+    font-family: var(--font-titre);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    color: var(--blanc);
+    margin-bottom: 0.8rem;
+  }
+  .faq-cta p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .btn-blanc {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--blanc);
+    color: var(--vert);
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .btn-blanc:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Coach <span>KONE</span></a>
+  <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="boutique.html">Boutique</a></li>
+    <li><a href="a-propos.html">À propos</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="programme-gratuit.html" class="nav-cta">Programme gratuit 🎁</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="faq-hero">
+  <div class="faq-hero-badge">❓ 24 questions répondues</div>
+  <h1>Questions fréquentes</h1>
+  <p>Toutes les réponses sur nos programmes, notre méthode et la façon dont on travaille ensemble.</p>
+</section>
+
+<!-- ===== CATÉGORIE 1 : LES PROGRAMMES ===== -->
+<section class="faq-section">
+  <div class="faq-container">
+    <h2 class="faq-category-title reveal"><span class="cat-icon">💼</span> Les programmes de coaching</h2>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Quels programmes proposez-vous ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Nous proposons 3 programmes principaux :
+          <ul>
+            <li><strong>Programme Nutrition</strong> — plan alimentaire personnalisé sur 8 semaines</li>
+            <li><strong>Coaching Fitness</strong> — programme d'entraînement adapté à votre niveau</li>
+            <li><strong>Transformation Totale</strong> — combinaison nutrition + fitness sur 12 semaines</li>
+          </ul>
+          Chaque programme est conçu spécifiquement pour les femmes de 40 ans et plus, en tenant compte des changements hormonaux et du rythme de vie de cette période.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Comment se déroule un programme de coaching ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Tout commence par une <strong>séance découverte gratuite de 20 minutes</strong> pour comprendre votre situation, vos objectifs et vos contraintes. Ensuite, nous créons votre programme sur mesure. L'accompagnement se fait à distance (en ligne) ou en présentiel à Bruxelles, selon votre préférence. Vous bénéficiez d'un suivi régulier et d'ajustements tout au long du programme.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Le coaching se fait-il en ligne ou en présentiel ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Les deux options sont disponibles. Le coaching en ligne est particulièrement apprécié pour sa flexibilité — vous travaillez depuis chez vous, à votre rythme. Si vous êtes à Bruxelles, nous pouvons aussi organiser des séances en présentiel. Lors de notre première conversation, nous déterminons ensemble la formule qui vous convient le mieux.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Quelle est la durée d'un programme ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <ul>
+            <li>Programme Nutrition : <strong>8 semaines</strong></li>
+            <li>Coaching Fitness : <strong>8 semaines</strong></li>
+            <li>Transformation Totale : <strong>12 semaines</strong></li>
+          </ul>
+          Ces durées sont basées sur la science du changement de comportement. Les résultats durables demandent du temps et de la régularité — c'est pourquoi nous ne promettons pas de miracles en 2 semaines.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Puis-je combiner nutrition et fitness ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Absolument, c'est même la combinaison la plus efficace. Notre programme <strong>Transformation Totale</strong> intègre les deux approches dans un plan cohérent et progressif. La nutrition et l'activité physique se renforcent mutuellement : une alimentation adaptée améliore vos performances physiques, et l'exercice optimise votre métabolisme.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATÉGORIE 2 : NUTRITION ===== -->
+<section class="faq-section" style="background: var(--blanc);">
+  <div class="faq-container">
+    <h2 class="faq-category-title reveal"><span class="cat-icon">🥗</span> Nutrition & alimentation</h2>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Vais-je devoir suivre un régime strict et restrictif ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <strong>Absolument pas.</strong> Notre approche est à l'opposé des régimes restrictifs. Nous travaillons sur une alimentation équilibrée, satisfaisante et adaptée à votre corps de femme de 40 ans. Pas de calories comptées obsessionnellement, pas d'aliments interdits. L'objectif est de créer une relation saine avec la nourriture qui dure toute la vie.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Mon plan nutritionnel sera-t-il vraiment personnalisé ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Oui, à 100 %. Nous tenons compte de votre bilan de santé, vos préférences alimentaires, vos intolérances, votre rythme de vie, votre budget et vos objectifs précis. Deux femmes du même âge avec le même poids peuvent avoir des plans nutritionnels très différents, parce que leur corps, leur historique et leurs besoins sont différents.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Pourquoi mes anciens régimes n'ont pas fonctionné ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          La réponse la plus fréquente : <strong>ils n'étaient pas adaptés à votre corps après 40 ans</strong>. Après 40 ans, les changements hormonaux (baisse des œstrogènes, résistance à l'insuline, ralentissement du métabolisme) modifient profondément la façon dont votre corps stocke et brûle les graisses. Un régime générique conçu pour un corps de 25 ans sera toujours inefficace sur votre corps de 40+ ans.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Est-ce que je dois acheter des compléments alimentaires ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Non, ce n'est pas obligatoire. L'alimentation reste la base. Cependant, après 40 ans, certaines carences sont fréquentes (vitamine D, magnésium, oméga-3) et des compléments ciblés peuvent amplifier vos résultats. Nous vous conseillons uniquement si cela est pertinent pour votre profil, sans jamais créer une dépendance ou un budget excessif.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATÉGORIE 3 : FITNESS ===== -->
+<section class="faq-section">
+  <div class="faq-container">
+    <h2 class="faq-category-title reveal"><span class="cat-icon">💪</span> Fitness & exercice</h2>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Je n'ai jamais fait de sport. Puis-je commencer ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <strong>Oui, et c'est même idéal pour vous !</strong> Notre programme fitness est conçu pour partir de zéro. Les premières séances sont douces, progressives, et ne nécessitent aucun matériel. Ce qui compte, c'est de créer une habitude régulière, pas de se dépasser dès le premier jour. Beaucoup de nos clientes n'avaient aucune pratique sportive avant de commencer et ont obtenu d'excellents résultats.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Faut-il s'inscrire dans une salle de sport ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Non, ce n'est pas nécessaire. La plupart des exercices de notre programme peuvent être réalisés à domicile, avec peu ou pas de matériel. Si vous avez accès à une salle de sport et que vous le souhaitez, nous pouvons intégrer des exercices avec équipements. Mais nos programmes sont conçus pour être accessibles partout.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        J'ai des douleurs articulaires. Le programme est-il adapté ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Oui. Nous tenons compte de vos contraintes physiques lors de la création de votre programme. Les douleurs articulaires (genoux, dos, hanches) sont fréquentes après 40 ans et nous adaptons systématiquement les exercices pour travailler autour de ces contraintes, pas contre elles. Si vous avez un suivi médical en cours, nous travaillons en complément de votre médecin.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Combien de temps par semaine dois-je consacrer au fitness ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Nous recommandons <strong>3 séances de 20 à 40 minutes par semaine</strong> pour les débutantes. C'est suffisant pour obtenir des résultats visibles sans épuisement. La régularité prime sur l'intensité. Au fil des semaines, si vous le souhaitez et que votre corps le permet, nous pouvons progressivement augmenter la durée et l'intensité.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATÉGORIE 4 : BOUTIQUE ===== -->
+<section class="faq-section" style="background: var(--blanc);">
+  <div class="faq-container">
+    <h2 class="faq-category-title reveal"><span class="cat-icon">📚</span> Boutique & ebooks</h2>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Comment télécharger un ebook après achat ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Après votre paiement via Payhip (Stripe ou PayPal), vous recevez immédiatement un <strong>email de confirmation avec le lien de téléchargement</strong>. Le fichier PDF est disponible instantanément, 24h/24. Si vous ne recevez pas l'email dans les 5 minutes, vérifiez vos spams ou contactez-nous à <a href="mailto:contact@coachkone.com">contact@coachkone.com</a>.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Quels moyens de paiement acceptez-vous ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Nos ebooks sont vendus via <strong>Payhip</strong>, qui accepte :
+          <ul>
+            <li>Carte bancaire (Visa, Mastercard, American Express)</li>
+            <li>PayPal</li>
+          </ul>
+          Toutes les transactions sont sécurisées par Stripe (cryptage SSL). Nous n'avons jamais accès à vos informations bancaires.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Puis-je obtenir un remboursement si l'ebook ne me convient pas ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Oui. Nous appliquons une <strong>garantie satisfait ou remboursé de 30 jours</strong>. Si vous estimez que le contenu ne correspond pas à vos attentes, envoyez-nous un email à <a href="mailto:contact@coachkone.com">contact@coachkone.com</a> avec votre numéro de commande. Nous traitons les remboursements dans les 48h, sans question posée.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Les ebooks sont-ils différents des programmes de coaching ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Oui. Les <strong>ebooks</strong> sont des guides autonomes que vous lisez et appliquez seule, à votre rythme, sans suivi personnalisé. Les <strong>programmes de coaching</strong> incluent un accompagnement individuel avec Coach KONE : plan sur mesure, suivi de vos progrès, ajustements réguliers et disponibilité pour vos questions. Les ebooks sont un excellent point de départ ; le coaching est pour celles qui veulent des résultats maximaux avec un soutien continu.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATÉGORIE 5 : PRATIQUE ===== -->
+<section class="faq-section">
+  <div class="faq-container">
+    <h2 class="faq-category-title reveal"><span class="cat-icon">🗓️</span> Informations pratiques</h2>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        La séance découverte est-elle vraiment gratuite ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <strong>Oui, totalement gratuite et sans engagement.</strong> Cette séance de 20 minutes par téléphone ou visio a pour but de nous permettre de nous connaître, de comprendre votre situation et de vérifier si notre méthode est adaptée à vos besoins. Vous n'avez aucune obligation de vous inscrire à un programme par la suite.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Dans quel délai obtiendrez-vous une réponse à votre message ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Nous nous engageons à répondre à tous les messages <strong>dans les 24 heures ouvrables</strong> (du lundi au vendredi). Pour les demandes urgentes, vous pouvez nous appeler directement au <a href="tel:+32494438816">+32 494 43 88 16</a>.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question">
+        Votre méthode est-elle adaptée si j'ai des problèmes de santé ?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Notre méthode est conçue pour travailler <em>avec</em> votre corps, pas contre lui. Nous prenons en compte les problèmes de santé fréquents après 40 ans : prédiabète, résistance à l'insuline, hypothyroïdie, hypertension, problèmes articulaires. <strong>Cependant, notre accompagnement ne se substitue pas à un suivi médical.</strong> Nous travaillons en complément de votre médecin. En cas de pathologie sérieuse, une validation médicale préalable peut être demandée.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="faq-cta">
+  <h2>Votre question n'est pas listée ?</h2>
+  <p>Envoyez-nous un message. Nous répondons personnellement à chaque question dans les 24h.</p>
+  <a href="contact.html" class="btn-blanc">Poser ma question →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">Coach <span>KONE</span></a>
+      <p>Coaching nutrition et fitness spécialisé pour les femmes de 40 ans et plus. En ligne et à Bruxelles.</p>
+      <div class="footer-contact">
+        <a href="tel:+32494438816">📞 +32 494 43 88 16</a>
+        <a href="mailto:contact@coachkone.com">✉️ contact@coachkone.com</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/segbakonecoach/" class="footer-social-link" target="_blank" rel="noopener">
+          📘 Facebook
+        </a>
+        <a href="https://www.tiktok.com/@konecoach" class="footer-social-link" target="_blank" rel="noopener">
+          🎵 TikTok
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="boutique.html">Boutique</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="programme-gratuit.html">Programme gratuit</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Légal</h4>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Coach KONE — Tous droits réservés</span>
+    <span>Site réalisé par <a href="https://eskasiteweb.com" target="_blank" rel="noopener">Eskasiteweb</a></span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+  // Accordéon FAQ
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const answer = btn.nextElementSibling;
+      const isOpen = btn.classList.contains('open');
+
+      // Ferme tous les ouverts
+      document.querySelectorAll('.faq-question.open').forEach(b => {
+        b.classList.remove('open');
+        b.nextElementSibling.classList.remove('open');
+      });
+
+      // Ouvre celui cliqué (si pas déjà ouvert)
+      if (!isOpen) {
+        btn.classList.add('open');
+        answer.classList.add('open');
+      }
+    });
+  });
+</script>
+</body>
+</html>

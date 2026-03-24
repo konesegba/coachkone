@@ -1,0 +1,19 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archives locales
+*.zip
+
+# Logs
+*.log
+
+# Node (si utilisé un jour)
+node_modules/
